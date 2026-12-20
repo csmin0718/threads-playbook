@@ -458,7 +458,7 @@ footer{border-top:1px solid var(--hair); padding:52px 0 90px; color:var(--muted)
         <a href="../" data-lang="ko">한국어</a>
         <a class="on" href="./" data-lang="en">EN</a>
       </div>
-      <button type="button" id="topMasterBtn" style="border:1px solid var(--rose,#B57463);background:transparent;color:var(--rose,#B57463);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">🔑 Master</button>
+      <button type="button" id="topMasterBtn" style="display:none;border:1px solid var(--rose,#B57463);background:transparent;color:var(--rose,#B57463);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">🔑 Master</button>
       <a class="nav-cta" href="https://buy.polar.sh/polar_cl_eklcXoEMQUH1gKuVuMHYboETPuLKMnkAI0Se50WvSF1" target="_blank" rel="noopener">Start — $47</a>
     </div>
   </div>
@@ -1133,15 +1133,6 @@ footer{border-top:1px solid var(--hair); padding:52px 0 90px; color:var(--muted)
     <div class="fine">
       © 2026 The Faceless Threads Playbook · <a href="https://buy.polar.sh/polar_cl_eklcXoEMQUH1gKuVuMHYboETPuLKMnkAI0Se50WvSF1" target="_blank" rel="noopener">Playbook — $47</a> · <a href="https://buy.polar.sh/polar_cl_jEFlsD4Cch8IAipqDREUxLQKgUUNXP6LKlXqC0xBS0d" target="_blank" rel="noopener">VIP — $97</a> · <a href="https://buy.polar.sh/polar_cl_FfuyOazgYN5q8rrRtJBKKUEP0G4LDPUl28eA5331bG5" target="_blank" rel="noopener">Mini-Pack — $19</a> · <a href="https://buy.polar.sh/polar_cl_94qrL5skWYoasAPBpHsh6MpaH4aSLd1tAEhYg4LIr9c" target="_blank" rel="noopener">FormD Wire Pro — $79/mo</a>
       <br>Results depend on your own effort and consistency. Educational &amp; workflow toolkit only — not investment advice. Not affiliated with Meta, Threads, Instagram or the SEC.
-      <br>
-      <details style="margin-top:10px;border:0;padding:0;max-width:520px">
-        <summary style="font-size:12.5px;padding:6px 0;font-family:var(--sans);font-weight:600;color:var(--muted)">Open the Master Hub with a key</summary>
-        <div class="master-form">
-          <input id="masterKey" type="password" placeholder="Master key" autocomplete="off">
-          <button id="masterKeyBtn" type="button">Approve master</button>
-          <div class="err" id="masterErr"></div>
-        </div>
-      </details>
     </div>
   </div>
 </footer>
@@ -1206,7 +1197,9 @@ footer{border-top:1px solid var(--hair); padding:52px 0 90px; color:var(--muted)
         a.textContent = a.getAttribute('data-orig-text');
       }
     });
-    return on;
+  var tb = document.getElementById('topMasterBtn');
+  if (tb) tb.style.display = on ? 'inline-block' : 'none';
+  return on;
   }
   try {
     var q = new URLSearchParams(location.search);
@@ -1260,6 +1253,24 @@ footer{border-top:1px solid var(--hair); padding:52px 0 90px; color:var(--muted)
       '<button type="button" id="modalMasterSubmit" style="flex:2;padding:11px;border-radius:12px;border:none;background:#241E1C;color:#FFFDF9;font-weight:700;cursor:pointer">Unlock Master</button>' +
     '</div></div>';
   document.body.appendChild(modal);
+  var brandTapCount = 0, brandTapTimer = null;
+  var brandEl = document.querySelector('.brand');
+  if (brandEl) brandEl.addEventListener('click', function (e) {
+    brandTapCount++;
+    clearTimeout(brandTapTimer);
+    brandTapTimer = setTimeout(function () { brandTapCount = 0; }, 1200);
+    if (brandTapCount >= 3) {
+      e.preventDefault();
+      brandTapCount = 0;
+      if (document.documentElement.classList.contains('is-master')) {
+        var hub = document.getElementById('master');
+        if (hub) hub.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        modal.style.display = 'flex';
+        setTimeout(function () { var i = document.getElementById('modalMasterInput'); if (i) i.focus(); }, 50);
+      }
+    }
+  });
   if (topBtn) topBtn.addEventListener('click', function () {
     if (document.documentElement.classList.contains('is-master')) {
       var hub = document.getElementById('master');

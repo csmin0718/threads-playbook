@@ -479,7 +479,7 @@ footer{border-top:1px solid var(--hair); padding:52px 0 90px; color:var(--muted)
         <a class="on" href="./" data-lang="ko">한국어</a>
         <a href="./en/" data-lang="en">EN</a>
       </div>
-      <button type="button" id="topMasterBtn" style="border:1px solid var(--rose,#B57463);background:transparent;color:var(--rose,#B57463);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">🔑 마스터</button>
+      <button type="button" id="topMasterBtn" style="display:none;border:1px solid var(--rose,#B57463);background:transparent;color:var(--rose,#B57463);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">🔑 마스터</button>
       <a class="nav-cta" href="https://buy.polar.sh/polar_cl_eklcXoEMQUH1gKuVuMHYboETPuLKMnkAI0Se50WvSF1" target="_blank" rel="noopener">시작하기 — $47</a>
     </div>
   </div>
@@ -1161,15 +1161,6 @@ footer{border-top:1px solid var(--hair); padding:52px 0 90px; color:var(--muted)
     <div class="fine">
       © 2026 The Faceless Threads Playbook · <a href="https://buy.polar.sh/polar_cl_eklcXoEMQUH1gKuVuMHYboETPuLKMnkAI0Se50WvSF1" target="_blank" rel="noopener">플레이북 — $47</a> · <a href="https://buy.polar.sh/polar_cl_jEFlsD4Cch8IAipqDREUxLQKgUUNXP6LKlXqC0xBS0d" target="_blank" rel="noopener">VIP — $97</a> · <a href="https://buy.polar.sh/polar_cl_FfuyOazgYN5q8rrRtJBKKUEP0G4LDPUl28eA5331bG5" target="_blank" rel="noopener">미니팩 — $19</a> · <a href="https://buy.polar.sh/polar_cl_94qrL5skWYoasAPBpHsh6MpaH4aSLd1tAEhYg4LIr9c" target="_blank" rel="noopener">FormD Wire Pro — $79/월</a>
       <br>성과는 본인의 노력과 꾸준함에 따라 달라집니다. 교육·워크플로 툴킷이며 투자 조언이 아닙니다. Not affiliated with Meta, Threads, Instagram or the SEC.
-      <br>
-      <details style="margin-top:10px;border:0;padding:0;max-width:520px">
-        <summary style="font-size:12.5px;padding:6px 0;font-family:var(--sans);font-weight:600;color:var(--muted)">마스터 키로 허브 열기</summary>
-        <div class="master-form">
-          <input id="masterKey" type="password" placeholder="마스터 키" autocomplete="off">
-          <button id="masterKeyBtn" type="button">마스터 승인</button>
-          <div class="err" id="masterErr"></div>
-        </div>
-      </details>
     </div>
   </div>
 </footer>
@@ -1234,7 +1225,9 @@ footer{border-top:1px solid var(--hair); padding:52px 0 90px; color:var(--muted)
         a.textContent = a.getAttribute('data-orig-text');
       }
     });
-    return on;
+  var tb = document.getElementById('topMasterBtn');
+  if (tb) tb.style.display = on ? 'inline-block' : 'none';
+  return on;
   }
   try {
     var q = new URLSearchParams(location.search);
@@ -1288,6 +1281,24 @@ footer{border-top:1px solid var(--hair); padding:52px 0 90px; color:var(--muted)
       '<button type="button" id="modalMasterSubmit" style="flex:2;padding:11px;border-radius:12px;border:none;background:#241E1C;color:#FFFDF9;font-weight:700;cursor:pointer">마스터 열기</button>' +
     '</div></div>';
   document.body.appendChild(modal);
+  var brandTapCount = 0, brandTapTimer = null;
+  var brandEl = document.querySelector('.brand');
+  if (brandEl) brandEl.addEventListener('click', function (e) {
+    brandTapCount++;
+    clearTimeout(brandTapTimer);
+    brandTapTimer = setTimeout(function () { brandTapCount = 0; }, 1200);
+    if (brandTapCount >= 3) {
+      e.preventDefault();
+      brandTapCount = 0;
+      if (document.documentElement.classList.contains('is-master')) {
+        var hub = document.getElementById('master');
+        if (hub) hub.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        modal.style.display = 'flex';
+        setTimeout(function () { var i = document.getElementById('modalMasterInput'); if (i) i.focus(); }, 50);
+      }
+    }
+  });
   if (topBtn) topBtn.addEventListener('click', function () {
     if (document.documentElement.classList.contains('is-master')) {
       var hub = document.getElementById('master');
