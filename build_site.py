@@ -1648,7 +1648,7 @@ def main():
 
     en_dir = ROOT / 'en'
     en_dir.mkdir(exist_ok=True)
-    en_html = head('en', '../', EN_TITLE, EN_DESC, f'{SITE}og-card.png', f'{SITE}en/') + '\n<body>\n' + body_en() + '\n' + SCRIPT + '\n</body>\n</html>\n'
+    en_html = head('en', '../', EN_TITLE, EN_DESC, f'{SITE}og-card-en.png', f'{SITE}en/') + '\n<body>\n' + body_en() + '\n' + SCRIPT + '\n</body>\n</html>\n'
     (en_dir / 'index.html').write_text(en_html, encoding='utf-8')
 
     ko_dir = ROOT / 'ko'
