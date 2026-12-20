@@ -1188,6 +1188,23 @@ footer{border-top:1px solid var(--hair); padding:52px 0 90px; color:var(--muted)
     var on = false;
     try { on = localStorage.getItem('tp_master') === '1'; } catch (e) {}
     document.documentElement.classList.toggle('is-master', on);
+    var isKo = document.documentElement.lang === 'ko';
+    document.querySelectorAll('a[href*="buy.polar.sh"], a[data-checkout-href]').forEach(function (a) {
+      if (a.closest('#master')) return;
+      if (!a.getAttribute('data-checkout-href')) a.setAttribute('data-checkout-href', a.getAttribute('href'));
+      if (!a.getAttribute('data-orig-text')) a.setAttribute('data-orig-text', a.textContent);
+      if (on) {
+        a.setAttribute('href', '#master');
+        a.removeAttribute('target');
+        if (a.classList.contains('btn') || a.classList.contains('nav-cta')) {
+          a.textContent = isKo ? '마스터 무료 열람 →' : 'Master Access (Free) →';
+        }
+      } else {
+        a.setAttribute('href', a.getAttribute('data-checkout-href'));
+        a.setAttribute('target', '_blank');
+        a.textContent = a.getAttribute('data-orig-text');
+      }
+    });
     return on;
   }
   try {
