@@ -174,6 +174,25 @@
     .audit-card,.report-sheet{padding:30px 24px}
     .price{font-size:38px}
   }
+
+  .clickable{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .clickable:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold)}
+  .clickable:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .detail-hint{display:inline-block;margin-top:18px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dark)}
+  .problem .detail-hint{color:#d8b982}
+  .metric.clickable{border-radius:10px;padding-left:10px;padding-right:10px}
+  .detail-modal{max-width:720px}
+  .detail-modal h2{font-size:30px;margin-bottom:14px;padding-right:44px}
+  .detail-lede{color:var(--ink-soft);font-size:17px;margin-bottom:26px}
+  .detail-grid{display:grid;gap:18px;margin-bottom:30px}
+  .detail-grid dt{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:4px}
+  .detail-grid dd{color:var(--ink-soft);font-size:16px}
+  .detail-grid ul{list-style:none;display:grid;gap:8px}
+  .detail-grid ul li{padding-left:24px;position:relative}
+  .detail-grid ul li::before{content:"✓";position:absolute;left:0;color:var(--gold-dark);font-weight:700}
+  .detail-next{width:100%;padding:16px;border:none;border-radius:12px;cursor:pointer;background:var(--green);color:#fff;font-size:16px;font-weight:700;font-family:inherit}
+  .detail-next:hover{background:var(--green-deep)}
+  @media (max-width:480px){.detail-modal h2{font-size:25px}}
 </style>
 </head>
 <body>
@@ -254,7 +273,7 @@
         </p>
       </div>
       <div class="cards">
-        <div class="card">
+        <div class="clickable card" data-detail="problem-shortlist" role="button" tabindex="0" aria-haspopup="dialog">
           <p class="num">01</p>
           <h3>Patients ask, AI shortlists</h3>
           <p>
@@ -263,7 +282,7 @@
             no matter how good their website looks.
           </p>
         </div>
-        <div class="card">
+        <div class="clickable card" data-detail="problem-outdated" role="button" tabindex="0" aria-haspopup="dialog">
           <p class="num">02</p>
           <h3>Outdated details get repeated</h3>
           <p>
@@ -272,7 +291,7 @@
             confidence — and patients act on them.
           </p>
         </div>
-        <div class="card">
+        <div class="clickable card" data-detail="problem-competitors" role="button" tabindex="0" aria-haspopup="dialog">
           <p class="num">03</p>
           <h3>Competitors are already cited</h3>
           <p>
@@ -306,7 +325,7 @@
         </p>
       </div>
       <div class="steps">
-        <div class="step">
+        <div class="clickable step" data-detail="step-audit" role="button" tabindex="0" aria-haspopup="dialog">
           <div class="num">1</div>
           <h3>AI Visibility Audit</h3>
           <p>
@@ -319,7 +338,7 @@
             <li>Competitor comparison in your market</li>
           </ul>
         </div>
-        <div class="step">
+        <div class="clickable step" data-detail="step-structure" role="button" tabindex="0" aria-haspopup="dialog">
           <div class="num">2</div>
           <h3>Information Structuring</h3>
           <p>
@@ -332,7 +351,7 @@
             <li>Answer-ready FAQ content, reviewed by you</li>
           </ul>
         </div>
-        <div class="step">
+        <div class="clickable step" data-detail="step-measure" role="button" tabindex="0" aria-haspopup="dialog">
           <div class="num">3</div>
           <h3>Monthly Re-measurement</h3>
           <p>
@@ -361,7 +380,7 @@
         </p>
       </div>
       <div class="guide-grid">
-        <div class="guide-card">
+        <div class="clickable guide-card" data-detail="guide-diagnosis" role="button" tabindex="0" aria-haspopup="dialog">
           <div class="num">1</div>
           <h3>Diagnosis — see what AI says today</h3>
           <dl>
@@ -377,7 +396,7 @@
             <dd>You hold a written report naming your mentions, accuracy problems, and the competitors AI names more often — with a prioritized fix list.</dd>
           </dl>
         </div>
-        <div class="guide-card">
+        <div class="clickable guide-card" data-detail="guide-structuring" role="button" tabindex="0" aria-haspopup="dialog">
           <div class="num">2</div>
           <h3>Information structuring — make your clinic easy to cite</h3>
           <dl>
@@ -393,7 +412,7 @@
             <dd>Your structured pages are live, key sources agree with each other, and you have approved every word.</dd>
           </dl>
         </div>
-        <div class="guide-card">
+        <div class="clickable guide-card" data-detail="guide-measurement" role="button" tabindex="0" aria-haspopup="dialog">
           <div class="num">3</div>
           <h3>AI answer measurement — check the same questions again</h3>
           <dl>
@@ -409,7 +428,7 @@
             <dd>Every tracked question has a recorded answer for the month, ready to compare with the month before.</dd>
           </dl>
         </div>
-        <div class="guide-card">
+        <div class="clickable guide-card" data-detail="guide-report" role="button" tabindex="0" aria-haspopup="dialog">
           <div class="num">4</div>
           <h3>Monthly report — what changed, what is next</h3>
           <dl>
@@ -428,7 +447,7 @@
       </div>
 
       <div class="glossary" aria-label="Plain-English glossary">
-        <div class="term">
+        <div class="clickable term" data-detail="term-geo" role="button" tabindex="0" aria-haspopup="dialog">
           <h3>What is GEO?</h3>
           <p>
             GEO stands for Generative Engine Optimization. In plain English:
@@ -437,7 +456,7 @@
             included — and described correctly.
           </p>
         </div>
-        <div class="term">
+        <div class="clickable term" data-detail="term-aeo" role="button" tabindex="0" aria-haspopup="dialog">
           <h3>What is AEO?</h3>
           <p>
             AEO stands for Answer Engine Optimization. It is the same idea from
@@ -446,7 +465,7 @@
             chatbots — can lift accurate facts about your clinic.
           </p>
         </div>
-        <div class="term">
+        <div class="clickable term" data-detail="term-seo" role="button" tabindex="0" aria-haspopup="dialog">
           <h3>How is this different from SEO?</h3>
           <p>
             SEO fights for position in a list of links. GEO and AEO fight for a
@@ -485,23 +504,23 @@
           <h3>Monthly AI Visibility Report</h3>
           <span class="badge">Illustrative Sample</span>
         </div>
-        <div class="metric">
+        <div class="clickable metric" data-detail="metric-questions" role="button" tabindex="0" aria-haspopup="dialog">
           <span class="label">Patient questions tracked</span>
           <span class="value">40<small>across major AI assistants</small></span>
         </div>
-        <div class="metric">
+        <div class="clickable metric" data-detail="metric-mentions" role="button" tabindex="0" aria-haspopup="dialog">
           <span class="label">Questions naming your clinic</span>
           <span class="value">14 / 40<small>baseline month, sample data</small></span>
         </div>
-        <div class="metric">
+        <div class="clickable metric" data-detail="metric-outdated" role="button" tabindex="0" aria-haspopup="dialog">
           <span class="label">Answers with outdated details</span>
           <span class="value">6<small>flagged for correction</small></span>
         </div>
-        <div class="metric">
+        <div class="clickable metric" data-detail="metric-competitors" role="button" tabindex="0" aria-haspopup="dialog">
           <span class="label">Competitors named more often</span>
           <span class="value">3<small>named in the full report</small></span>
         </div>
-        <div class="metric">
+        <div class="clickable metric" data-detail="metric-actions" role="button" tabindex="0" aria-haspopup="dialog">
           <span class="label">Actions completed this month</span>
           <span class="value">9<small>structured pages and fixes</small></span>
         </div>
@@ -526,7 +545,7 @@
         </p>
       </div>
       <div class="plans">
-        <div class="plan">
+        <div class="clickable plan" data-detail="plan-audit" role="button" tabindex="0" aria-haspopup="dialog">
           <h3>Audit</h3>
           <p class="desc">A one-time diagnosis of how AI assistants present your clinic today.</p>
           <p class="price">$499 <span>one-time</span></p>
@@ -539,7 +558,7 @@
           </ul>
           <button class="cta" type="button" data-open-modal>Start With the Audit</button>
         </div>
-        <div class="plan featured">
+        <div class="clickable plan featured" data-detail="plan-growth" role="button" tabindex="0" aria-haspopup="dialog">
           <span class="tag">Most Chosen</span>
           <h3>Growth</h3>
           <p class="desc">The full monthly cycle for a single-location clinic.</p>
@@ -553,7 +572,7 @@
           </ul>
           <button class="cta" type="button" data-open-modal>Start Growth</button>
         </div>
-        <div class="plan">
+        <div class="clickable plan" data-detail="plan-pro" role="button" tabindex="0" aria-haspopup="dialog">
           <h3>Pro</h3>
           <p class="desc">For multi-location groups and competitive metropolitan markets.</p>
           <p class="price">$1,999 <span>/ month</span></p>
@@ -781,6 +800,19 @@
   </div>
 </div>
 
+
+<div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+  <div class="modal detail-modal">
+    <button class="modal-close" type="button" id="detail-close" aria-label="Close">&times;</button>
+    <p class="eyebrow" id="detail-eyebrow">Details</p>
+    <h2 id="detail-title"></h2>
+    <p class="detail-lede" id="detail-lede"></p>
+    <dl class="detail-grid" id="detail-body"></dl>
+    <button class="detail-next" type="button" id="detail-next">See Plans &amp; Checkout</button>
+    <p class="modal-note">We do not guarantee mention or placement in AI answers. We measure, structure, and report what changes.</p>
+  </div>
+</div>
+
 <script>
   (function () {
     var modal = document.getElementById('pay-modal');
@@ -824,6 +856,73 @@
       email.removeAttribute('aria-invalid');
       document.getElementById('form-success').style.display = 'block';
       form.reset();
+    });
+  })();
+
+  (function () {
+    var DETAILS = {
+      'problem-shortlist':{eyebrow:'The Problem',title:'Patients ask, AI shortlists',lede:'A patient question now returns a short list of named clinics instead of pages of links. If your clinic is not named, you are not considered — however strong your website is.',includes:['How patient questions are phrased for your treatments','Which clinics AI names in your city today','Where your clinic appears, or does not'],time:'Covered in the free check summary; full picture in the Audit within 10 business days.',prepare:'Your clinic name, city, and main treatments.',done:'You can see the exact shortlist patients see, and your place in it.'},
+      'problem-outdated':{eyebrow:'The Problem',title:'Outdated details get repeated',lede:'AI assistants assemble answers from scattered sources. Old prices, former providers, closed locations, and missing treatments are repeated confidently, and patients act on them.',includes:['Accuracy check of prices, providers, hours, and locations','List of every outdated detail found','Correction plan for the underlying sources'],time:'Flagged in the Audit; corrections typically completed in the first monthly cycle.',prepare:'Your current treatment list, providers, and pricing guidance for approval.',done:'Every flagged detail is corrected at the source and confirmed in the next measurement.'},
+      'problem-competitors':{eyebrow:'The Problem',title:'Competitors are already cited',lede:'Clinics with clear, structured, consistent information are easier for AI systems to cite. That advantage compounds each month it goes unmeasured.',includes:['Named local competitors in your report','How often each is mentioned versus your clinic','What their information does better, in plain terms'],time:'Baseline in the Audit; tracked monthly on Growth and Pro.',prepare:'Nothing — we identify competitors from the answers themselves.',done:'You know exactly who AI recommends instead of you, and why.'},
+      'step-audit':{eyebrow:'How It Works · Step 1',title:'AI Visibility Audit',lede:'We ask the questions your patients ask, across major AI assistants, and record exactly how your clinic and local competitors appear.',includes:['40 treatment and city questions','Mentions, order, and accuracy assessment','Local competitor comparison','Prioritized correction list'],time:'Written report within 10 business days of payment.',prepare:'Clinic name, city, treatment list, and one approver.',done:'You hold a written baseline report with a prioritized fix list.'},
+      'step-structure':{eyebrow:'How It Works · Step 2',title:'Information Structuring',lede:'We organize treatments, providers, pricing guidance, locations, and credentials into clear, consistent, machine-readable information AI can cite accurately.',includes:['Structured clinic and treatment pages','Consistent details across key sources','Answer-ready FAQ content, reviewed by you'],time:'Typically the first two to four weeks of a monthly plan.',prepare:'Review and approve content. Nothing medical goes live without your sign-off.',done:'Structured pages are live and key sources agree with each other.'},
+      'step-measure':{eyebrow:'How It Works · Step 3',title:'Monthly Re-measurement',lede:'Every month we re-run the same question set and report what moved, what did not, and what we will adjust next.',includes:['Same 40 questions, comparable results','Accuracy issues flagged and corrected','Short written report each month'],time:'Once a month on a fixed schedule; reading takes about ten minutes.',prepare:'Tell us about new treatments, providers, or locations.',done:'You can point to the numbers that moved and the plan for next month.'},
+      'guide-diagnosis':{eyebrow:'Guide · Step 1 of 4',title:'Diagnosis — see what AI says today',lede:'We ask 40 real patient questions in your city across major AI assistants and record whether your clinic is named, in what order, and whether details are correct.',includes:['40 patient questions for your city and treatments','Mentions, order, and accuracy recorded','Competitors named more often, identified','Prioritized fix list'],time:'Free check summary within two business days; full Audit within 10 business days.',prepare:'Clinic name, city, and treatment list. That is all.',done:'You hold a written report with mentions, accuracy problems, and fixes in priority order.'},
+      'guide-structuring':{eyebrow:'Guide · Step 2 of 4',title:'Information structuring — easy to cite',lede:'We organize treatments, providers, credentials, locations, hours, and pricing guidance into clear, consistent, machine-readable pages and answer-ready FAQs.',includes:['Structured treatment and clinic pages','Corrections across inconsistent sources','FAQ content approved by you'],time:'First two to four weeks of a monthly plan.',prepare:'Approve everything before publishing.',done:'Pages live, sources consistent, every word approved by you.'},
+      'guide-measurement':{eyebrow:'Guide · Step 3 of 4',title:'AI answer measurement',lede:'We re-run the exact same 40 questions and compare new answers with your baseline: mentions, order, accuracy, and competitor movement.',includes:['Identical question set every month','Side-by-side comparison with baseline','Regressions caught early'],time:'Monthly, on a fixed schedule.',prepare:'Nothing — we run it and bring results.',done:'Every tracked question has a recorded answer for the month.'},
+      'guide-report':{eyebrow:'Guide · Step 4 of 4',title:'Monthly report — what changed, what is next',lede:'A short written report: what improved, what did not, which details are still wrong, and the specific corrections for next month.',includes:['Movement in mentions and accuracy','Fixes completed this month','Next month\u2019s correction plan'],time:'Every month of your plan; about ten minutes to read.',prepare:'Read, ask questions, approve new content, share clinic changes.',done:'Numbers, completed fixes, and next steps are clear in writing.'},
+      'term-geo':{eyebrow:'Plain-English Glossary',title:'What is GEO?',lede:'GEO — Generative Engine Optimization — means making your clinic\u2019s information clear and trustworthy enough that AI assistants include it, correctly, when they generate an answer.',includes:['Structured, consistent clinic information','Answer-ready treatment and FAQ content','Monthly measurement of AI answers'],time:'Built into every monthly plan; baseline from the Audit.',prepare:'Your treatment list and content approval.',done:'Your information is citable, and monthly reports show how answers change.'},
+      'term-aeo':{eyebrow:'Plain-English Glossary',title:'What is AEO?',lede:'AEO — Answer Engine Optimization — is the same work from the answer\u2019s side: structuring information so Google AI answers, voice assistants, and chatbots can lift accurate facts about your clinic.',includes:['Facts formatted for direct answers','Consistent details across sources','Accuracy corrections each month'],time:'Ongoing within Growth and Pro plans.',prepare:'Current clinic details for verification.',done:'Answer systems can find and repeat your correct details.'},
+      'term-seo':{eyebrow:'Plain-English Glossary',title:'How is this different from SEO?',lede:'SEO fights for position in a list of links. GEO and AEO fight for a place inside the answer itself — the shortlist of named clinics a patient actually reads.',includes:['Focus on named mentions in AI answers','Accuracy of what AI says about you','Competitor comparison inside answers'],time:'Measured monthly; complements your existing SEO and ads.',prepare:'Nothing extra beyond plan onboarding.',done:'You know whether AI names you — not just where a link ranks.'},
+      'metric-questions':{eyebrow:'Sample Report',title:'Patient questions tracked — 40',lede:'The fixed question set behind every report: real treatment and city questions patients ask AI assistants. Sample format only, not a real client result.',includes:['Treatment questions (Botox, filler, laser, skin care)','City and price questions','Same set re-run monthly for honest comparison'],time:'Set at baseline; reviewed when treatments change.',prepare:'Confirm your priority treatments and city.',done:'A stable 40-question set your results are measured against.'},
+      'metric-mentions':{eyebrow:'Sample Report',title:'Questions naming your clinic — 14 / 40',lede:'How many tracked answers name your clinic at all. In this illustrative sample, 14 of 40 baseline answers mention the clinic. Not a real result or a promise.',includes:['Mention count and share of questions','Order of mention where named','Month-to-month movement'],time:'Updated in every monthly report.',prepare:'Nothing — measured by us.',done:'You see mention movement against your own baseline.'},
+      'metric-outdated':{eyebrow:'Sample Report',title:'Answers with outdated details — 6',lede:'Answers repeating wrong prices, former providers, closed locations, or missing treatments. Each one is flagged for correction at the source.',includes:['Each outdated detail listed','Source responsible identified','Correction and confirmation next cycle'],time:'Flagged monthly; corrections in the same cycle where possible.',prepare:'Approve corrected details.',done:'Flagged details corrected and confirmed in re-measurement.'},
+      'metric-competitors':{eyebrow:'Sample Report',title:'Competitors named more often — 3',lede:'Local clinics AI currently recommends ahead of you, named in the full report with how often each appears.',includes:['Named competitors in your market','Their mention counts versus yours','What their information does better'],time:'Baseline in Audit; tracked monthly.',prepare:'Nothing — identified from the answers.',done:'You know who you are losing mentions to, and why.'},
+      'metric-actions':{eyebrow:'Sample Report',title:'Actions completed this month — 9',lede:'Structured pages published, sources corrected, and FAQs added during the month — each one listed so the work is auditable.',includes:['Pages and corrections completed','Approvals recorded','Items carried to next month'],time:'Summarized in every monthly report.',prepare:'Approve content promptly to keep the cycle moving.',done:'Completed work is itemized, not summarized away.'},
+      'plan-audit':{eyebrow:'Pricing · One-Time',title:'Audit — $499 one-time',lede:'A one-time diagnosis of how AI assistants present your clinic today. Stands on its own; also serves as the baseline if you continue monthly.',includes:['40 patient questions in your city','Mentions and accuracy assessment','Local competitor comparison','Prioritized correction list','Written report within 10 business days'],time:'Report within 10 business days of payment.',prepare:'Clinic name, city, treatments, one approver.',done:'Written baseline report delivered with prioritized fixes.'},
+      'plan-growth':{eyebrow:'Pricing · Monthly',title:'Growth — $999 / month',lede:'The full monthly cycle for a single-location clinic: audit baseline, information structuring, corrections, and monthly re-measurement with a written report.',includes:['Everything in the Audit as baseline','Structured clinic and treatment information','Answer-ready FAQ content, approved by you','Monthly re-measurement and report','Accuracy corrections each month','Cancel anytime'],time:'Structuring in the first two to four weeks; reports monthly.',prepare:'Under an hour a month for approvals and report review.',done:'Each month: measured answers, completed fixes, next steps in writing.'},
+      'plan-pro':{eyebrow:'Pricing · Monthly',title:'Pro — $1,999 / month',lede:'For multi-location groups and competitive metropolitan markets: expanded tracking, consistency management across locations, and quarterly strategy reviews.',includes:['Everything in Growth, per location group','Expanded question set across treatments','Multi-location consistency management','Quarterly strategy review call','Priority turnaround on corrections','Cancel anytime'],time:'Onboarding per location; monthly reports, quarterly reviews.',prepare:'One approver per location group.',done:'Consistent, measured AI presence across every location.'}
+    };
+    var dModal=document.getElementById('detail-modal'),dClose=document.getElementById('detail-close'),dNext=document.getElementById('detail-next'),dLast=null;
+    function openDetail(key,el){
+      var d=DETAILS[key]; if(!d) return;
+      dLast=el||document.activeElement;
+      document.getElementById('detail-eyebrow').textContent=d.eyebrow;
+      document.getElementById('detail-title').textContent=d.title;
+      document.getElementById('detail-lede').textContent=d.lede;
+      var inc=d.includes.map(function(i){return '<li>'+i+'</li>';}).join('');
+      document.getElementById('detail-body').innerHTML=
+        '<div><dt>What is included</dt><dd><ul>'+inc+'</ul></dd></div>'+
+        '<div><dt>How long it takes</dt><dd>'+d.time+'</dd></div>'+
+        '<div><dt>What you prepare</dt><dd>'+d.prepare+'</dd></div>'+
+        '<div><dt>Done when</dt><dd>'+d.done+'</dd></div>';
+      dModal.hidden=false; dModal.classList.add('open');
+      document.body.style.overflow='hidden'; dClose.focus();
+    }
+    function closeDetail(){
+      dModal.classList.remove('open'); dModal.hidden=true;
+      document.body.style.overflow='';
+      if(dLast&&dLast.focus) dLast.focus();
+    }
+    document.querySelectorAll('[data-detail]').forEach(function(el){
+      var hint=document.createElement('span'); hint.className='detail-hint'; hint.textContent='Click for details →';
+      if(!el.classList.contains('metric')) el.appendChild(hint);
+      el.addEventListener('click',function(e){
+        if(e.target.closest('[data-open-modal]')) return;
+        openDetail(el.getAttribute('data-detail'),el);
+      });
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(el.getAttribute('data-detail'),el);}
+      });
+    });
+    dClose.addEventListener('click',closeDetail);
+    dModal.addEventListener('click',function(e){if(e.target===dModal)closeDetail();});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&dModal.classList.contains('open'))closeDetail();
+    });
+    dNext.addEventListener('click',function(){
+      closeDetail();
+      var pay=document.querySelector('.pay-btn'); if(pay) pay.click();
     });
   })();
 </script>
