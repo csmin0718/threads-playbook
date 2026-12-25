@@ -137,11 +137,30 @@
   .modal-plan.featured a{background:var(--green);color:#fff}
   .modal-plan a:hover{background:var(--green);color:#fff}
   .modal-note{margin-top:26px;font-size:13.5px;color:var(--muted);line-height:1.7}
+  .guide{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .guide-card{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:36px 32px}
+  .guide-card .num{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-dark);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:19px;margin-bottom:20px}
+  .guide-card h3{font-size:24px;margin-bottom:16px}
+  .guide-card dl{display:grid;gap:14px}
+  .guide-card dt{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark)}
+  .guide-card dd{color:var(--ink-soft);font-size:16px;margin-top:-8px}
+  .glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+  .term{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:#fff}
+  .term h3{font-size:21px;margin-bottom:12px}
+  .term p{color:var(--ink-soft);font-size:15.5px}
+  .compare{margin-top:56px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+  .compare table{border-collapse:collapse;width:100%;min-width:640px;font-size:15.5px}
+  .compare th,.compare td{padding:16px 20px;text-align:left;border-bottom:1px solid #eee5d3;vertical-align:top}
+  .compare thead th{font-family:Georgia,serif;font-size:19px;font-weight:400;background:#fbf6ea}
+  .compare tbody th{color:var(--ink-soft);font-weight:700;width:24%}
+  .compare td{color:var(--ink-soft)}
+  .compare tr:last-child th,.compare tr:last-child td{border-bottom:none}
   @media (max-width:960px){
     nav.main{display:none}
     .hero{padding:140px 0 80px}
     .hero-grid,.report-grid,.footer-grid{grid-template-columns:1fr;gap:44px}
-    .cards,.steps,.plans,.modal-plans{grid-template-columns:1fr}
+    .cards,.steps,.plans,.modal-plans,.guide-grid,.glossary{grid-template-columns:1fr}
     .plan .desc{min-height:0}
     section{padding:72px 0}
     .modal{padding:38px 24px 30px}
@@ -165,6 +184,7 @@
     <nav class="main" aria-label="Main">
       <a href="#problem">The Problem</a>
       <a href="#how">How It Works</a>
+      <a href="#guide">Guide</a>
       <a href="#report">Sample Report</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
@@ -329,6 +349,116 @@
     </div>
   </section>
 
+  <section class="guide" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Step-by-Step Guide</p>
+        <h2>Exactly what happens, step by step</h2>
+        <p>
+          No jargon and no surprises. Here is the full process from your first
+          check to each monthly report — what we do, why it matters, how long
+          it takes, what we need from you, and how you know each step is done.
+        </p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <div class="num">1</div>
+          <h3>Diagnosis — see what AI says today</h3>
+          <dl>
+            <dt>What happens</dt>
+            <dd>We ask 40 real patient questions in your city — for example, where to go for Botox or filler, and what it costs — across major AI assistants. We record whether your clinic is named, in what order, and whether the details are correct.</dd>
+            <dt>Why it matters</dt>
+            <dd>You cannot fix what you cannot see. This baseline shows exactly where you stand against local competitors before any money is spent on changes.</dd>
+            <dt>How long</dt>
+            <dd>Free check summary within two business days. Full Audit report within 10 business days of payment.</dd>
+            <dt>What you do</dt>
+            <dd>Share your clinic name, city, and treatment list. That is all.</dd>
+            <dt>Done when</dt>
+            <dd>You hold a written report naming your mentions, accuracy problems, and the competitors AI names more often — with a prioritized fix list.</dd>
+          </dl>
+        </div>
+        <div class="guide-card">
+          <div class="num">2</div>
+          <h3>Information structuring — make your clinic easy to cite</h3>
+          <dl>
+            <dt>What happens</dt>
+            <dd>We organize your treatments, providers, credentials, locations, hours, and pricing guidance into clear, consistent, machine-readable pages and answer-ready FAQs. Inconsistent details across key sources are corrected.</dd>
+            <dt>Why it matters</dt>
+            <dd>AI assistants cite information they can read and trust. Scattered, outdated, or contradictory details are why clinics are skipped or described wrongly.</dd>
+            <dt>How long</dt>
+            <dd>Typically the first two to four weeks of a monthly plan, depending on how much information needs correcting.</dd>
+            <dt>What you do</dt>
+            <dd>Review and approve everything before it is published. Nothing medical goes live without your sign-off.</dd>
+            <dt>Done when</dt>
+            <dd>Your structured pages are live, key sources agree with each other, and you have approved every word.</dd>
+          </dl>
+        </div>
+        <div class="guide-card">
+          <div class="num">3</div>
+          <h3>AI answer measurement — check the same questions again</h3>
+          <dl>
+            <dt>What happens</dt>
+            <dd>We re-run the exact same 40 questions and compare the new answers with your baseline: mentions, order, accuracy, and competitor movement.</dd>
+            <dt>Why it matters</dt>
+            <dd>Using the same questions every time keeps the comparison honest. You see real change, not a new set of cherry-picked questions.</dd>
+            <dt>How long</dt>
+            <dd>Once a month, on a fixed schedule, so months are directly comparable.</dd>
+            <dt>What you do</dt>
+            <dd>Nothing. We run the measurement and bring you the results.</dd>
+            <dt>Done when</dt>
+            <dd>Every tracked question has a recorded answer for the month, ready to compare with the month before.</dd>
+          </dl>
+        </div>
+        <div class="guide-card">
+          <div class="num">4</div>
+          <h3>Monthly report — what changed, what is next</h3>
+          <dl>
+            <dt>What happens</dt>
+            <dd>You receive a short written report: what improved, what did not, which details are still wrong, and the specific corrections we will make next month.</dd>
+            <dt>Why it matters</dt>
+            <dd>AI answers change without notice. A monthly rhythm catches regressions early and keeps your information accurate instead of letting it drift.</dd>
+            <dt>How long</dt>
+            <dd>Delivered every month of your plan. Reading it takes about ten minutes.</dd>
+            <dt>What you do</dt>
+            <dd>Read it, ask questions, and approve any new content. Tell us about new treatments, providers, or locations so nothing goes stale.</dd>
+            <dt>Done when</dt>
+            <dd>You can point to the numbers that moved, the fixes completed, and the plan for next month — in writing.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="glossary" aria-label="Plain-English glossary">
+        <div class="term">
+          <h3>What is GEO?</h3>
+          <p>
+            GEO stands for Generative Engine Optimization. In plain English:
+            making sure that when an AI assistant generates an answer, your
+            clinic&rsquo;s information is clear and trustworthy enough to be
+            included — and described correctly.
+          </p>
+        </div>
+        <div class="term">
+          <h3>What is AEO?</h3>
+          <p>
+            AEO stands for Answer Engine Optimization. It is the same idea from
+            the answer&rsquo;s side: structuring your information so question-
+            answering systems — Google&rsquo;s AI answers, voice assistants,
+            chatbots — can lift accurate facts about your clinic.
+          </p>
+        </div>
+        <div class="term">
+          <h3>How is this different from SEO?</h3>
+          <p>
+            SEO fights for position in a list of links. GEO and AEO fight for a
+            place inside the answer itself — the shortlist of named clinics a
+            patient actually reads. We focus on the answer, and measure it
+            monthly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="report" id="report">
     <div class="wrap report-grid">
       <div class="report-copy">
@@ -437,6 +567,22 @@
           <button class="cta" type="button" data-open-modal>Start Pro</button>
         </div>
       </div>
+      <div class="compare" role="region" aria-label="Plan comparison table" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Compare plans</th><th scope="col">Audit</th><th scope="col">Growth</th><th scope="col">Pro</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Price (USD)</th><td>$499 one-time</td><td>$999 / month</td><td>$1,999 / month</td></tr>
+            <tr><th scope="row">Best for</th><td>Seeing where you stand first</td><td>Single-location clinics</td><td>Multi-location groups, competitive metros</td></tr>
+            <tr><th scope="row">Patient questions tracked</th><td>40, one time</td><td>40, re-measured monthly</td><td>Expanded set, re-measured monthly</td></tr>
+            <tr><th scope="row">Competitor comparison</th><td>Included</td><td>Included monthly</td><td>Included monthly, per location</td></tr>
+            <tr><th scope="row">Information structuring</th><td>Fix list only</td><td>Done for you, approved by you</td><td>Done for you, across locations</td></tr>
+            <tr><th scope="row">Monthly report</th><td>—</td><td>Included</td><td>Included, plus quarterly review call</td></tr>
+            <tr><th scope="row">Commitment</th><td>None — one payment</td><td>Cancel anytime</td><td>Cancel anytime</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="founding">
         <h3>Now onboarding founding clients</h3>
         <p>
@@ -502,6 +648,42 @@
             payment. Growth and Pro are monthly plans you may cancel at any time;
             cancellation stops future billing, and work already delivered is not
             refundable.
+          </p>
+        </details>
+        <details>
+          <summary>I am not technical. How much work is this for me?</summary>
+          <p>
+            Very little. You share your treatment list and approve content
+            before it is published. Measurement, structuring, corrections, and
+            reporting are handled for you. Most clinics spend under an hour a
+            month reviewing the report and approvals.
+          </p>
+        </details>
+        <details>
+          <summary>How soon will I see results?</summary>
+          <p>
+            Your baseline audit arrives within 10 business days, so you will
+            see exactly where you stand quickly. Changes in AI answers take
+            longer and vary by market — which is why we re-measure monthly and
+            report honestly instead of promising a date.
+          </p>
+        </details>
+        <details>
+          <summary>What if AI answers describe my clinic incorrectly?</summary>
+          <p>
+            That is one of the main things we fix. The audit flags outdated
+            prices, former providers, wrong locations, and missing treatments.
+            We correct the underlying sources and confirm the fix in the next
+            monthly measurement.
+          </p>
+        </details>
+        <details>
+          <summary>Should I start with the Audit or a monthly plan?</summary>
+          <p>
+            If you want evidence before committing, start with the $499 Audit —
+            it stands on its own. If you already know you want the full cycle,
+            Growth and Pro include the audit as your baseline, so you do not
+            pay for it twice.
           </p>
         </details>
         <details>
