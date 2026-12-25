@@ -232,6 +232,61 @@
   .clickable:hover{border-color:#e8a2b4;box-shadow:0 28px 64px rgba(201,123,138,.24)}
   .form-success{background:#fdf0f2;border-color:#f0ccd4;color:#8f4a56}
   @media (max-width:960px){.hero{padding:150px 0 90px}section{padding:84px 0}}
+
+  /* === Fancy feminine luxury refinement === */
+  :root{--ink:#432b38;--ink-soft:#745564;--muted:#a48795;--cream:#fff9f6;--paper:#fffdfb;--line:#f2ded8;--gold:#c9a06b;--gold-dark:#a97e4f;--radius:34px;--shadow:0 34px 90px rgba(196,132,150,.24)}
+  body{background:radial-gradient(900px 520px at 110% 0%,rgba(246,205,216,.55),transparent 60%),radial-gradient(800px 600px at -15% 30%,rgba(232,220,248,.5),transparent 60%),linear-gradient(180deg,#fff9f6,#fdf2f4 45%,#faf3fb);color:var(--ink)}
+  h1,h2,h3,.serif,.logo,summary{font-family:"Playfair Display","Didot","Bodoni MT",Georgia,"Times New Roman",serif;letter-spacing:.005em}
+  h1 em,h2 em{font-style:italic;background:linear-gradient(100deg,#c97b8a,#d9a05b 55%,#b98ac9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{display:flex;align-items:center;gap:14px;color:#b9838f;letter-spacing:.34em;font-size:11.5px}
+  .eyebrow::before{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,#c9a06b)}
+  .eyebrow::after{content:"✦";font-size:11px;color:#c9a06b;letter-spacing:0}
+  header{background:rgba(255,251,248,.82);border-bottom:1px solid rgba(233,205,196,.7);box-shadow:0 10px 40px rgba(196,132,150,.10)}
+  .logo{font-size:26px;font-style:italic}
+  .logo span{font-style:normal;background:linear-gradient(100deg,#c97b8a,#c9a06b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav.main a{letter-spacing:.04em}
+  nav.main a:hover{color:#b06a7c}
+  .pay-btn,.audit-card button,.plan.featured .cta,.modal-plan.featured a,.detail-next{background:linear-gradient(120deg,#eda9bc,#d4839b 45%,#c9a06b 130%);border:none;border-radius:999px;box-shadow:0 16px 36px rgba(212,131,155,.42);letter-spacing:.03em}
+  .pay-btn:hover,.audit-card button:hover,.plan .cta:hover,.modal-plan a:hover,.detail-next:hover{background:linear-gradient(120deg,#e597ad,#c96f89 45%,#bb9054 130%);color:#fff}
+  .hero{position:relative;padding:205px 0 135px;background:radial-gradient(620px 420px at 88% 12%,rgba(255,255,255,.75),transparent 60%),radial-gradient(1050px 620px at 92% -12%,rgba(240,178,196,.55),transparent 62%),radial-gradient(820px 540px at -12% 28%,rgba(213,197,240,.5),transparent 60%),radial-gradient(680px 460px at 52% 115%,rgba(250,219,196,.65),transparent 62%),linear-gradient(155deg,#fff6f1,#fdeef2 52%,#f4edfb)}
+  .hero::after{content:"";position:absolute;inset:auto 6% 34px 6%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,160,107,.65),transparent)}
+  .hero h1{font-size:clamp(46px,6.2vw,82px);line-height:1.06}
+  .hero .lede{font-size:21px}
+  .hero-points li::before{content:"✿";background:none;width:auto;height:auto;top:0;color:#d4839b;font-size:15px}
+  .audit-card,.report-sheet,.plan,.step,.guide-card,.term,.modal,.card,.quote-box,.founding,.compare{border-radius:36px;border:1px solid rgba(240,214,205,.95);box-shadow:0 28px 70px rgba(196,132,150,.18)}
+  .audit-card{background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(255,244,246,.88));padding:44px 40px}
+  .audit-card h2{font-style:italic}
+  .audit-card input{border-radius:999px;padding:16px 22px;border-color:#efd3d8;background:#fffdfc}
+  .audit-card button{border-radius:999px;padding:17px}
+  section{padding:132px 0}
+  .section-head h2{font-size:clamp(36px,4.6vw,56px)}
+  .problem{background:radial-gradient(800px 500px at 100% 0%,rgba(240,178,196,.35),transparent 60%),linear-gradient(150deg,#6d3f52,#92596e 55%,#b57e8f)}
+  .card,.quote-box{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);backdrop-filter:blur(6px)}
+  .card .num{color:#f3cdd6;font-style:italic}
+  .quote-box .q{font-size:clamp(21px,2.6vw,27px)}
+  .step,.guide-card,.term,.plan{background:linear-gradient(165deg,#fffefc,#fff6f4)}
+  .step .num,.guide-card .num{background:radial-gradient(circle at 32% 28%,#fff,#fbe0e7 55%,#efdcf6);border:1px solid #f0cfd8;color:#b06a7c;font-style:italic;box-shadow:0 12px 28px rgba(212,131,155,.25)}
+  .badge{background:linear-gradient(120deg,#fdf0f3,#f7eefb);border-color:#ecc7d0;color:#a95f72}
+  .price,.modal-plan .m-price,.metric .value{font-family:"Playfair Display",Didot,Georgia,serif}
+  .plan.featured{border-color:#e9aebc;box-shadow:0 40px 95px rgba(201,123,138,.32);background:linear-gradient(165deg,#fffafa,#fdf0f3)}
+  .plan .tag{background:linear-gradient(120deg,#eda9bc,#c9a06b);letter-spacing:.2em;padding:7px 18px}
+  .plan .cta,.modal-plan a{border-radius:999px;border-color:#e6bcc6;color:#a95f72}
+  .founding{background:linear-gradient(140deg,#fdf0f3,#f8f0fb);border-style:solid}
+  .guide{background:linear-gradient(180deg,#fffaf7,#fbf1f5)}
+  .compare thead th{background:linear-gradient(120deg,#fdf0f3,#f7eefb);font-style:italic}
+  summary{font-size:21px}
+  summary::after{color:#c97b8a}
+  footer{background:radial-gradient(700px 420px at 100% 0%,rgba(240,178,196,.28),transparent 60%),linear-gradient(160deg,#5f3547,#7f4c60 60%,#96687a)}
+  .modal{border-radius:40px;background:linear-gradient(165deg,#fffefc,#fdf3f5)}
+  .modal-plan{border-radius:30px;background:rgba(255,255,255,.8)}
+  .modal-plan.featured{border-color:#e9aebc}
+  .modal-close{border-color:#efd3d8;color:#a95f72;background:#fff8f9}
+  .clickable:hover{transform:translateY(-4px);border-color:#e9aebc;box-shadow:0 34px 80px rgba(201,123,138,.28)}
+  .detail-hint{color:#b9838f}
+  .detail-hint::after{content:" ✦";color:#c9a06b}
+  ::selection{background:#f6cdd8;color:#6d3f52}
+  @media (max-width:960px){.hero{padding:158px 0 96px}section{padding:88px 0}.audit-card{padding:36px 28px}}
+  @media (max-width:480px){.logo{font-size:21px}.hero h1{font-size:42px}.audit-card,.report-sheet,.plan,.step,.guide-card,.term{border-radius:28px}}
 </style>
 </head>
 <body>
@@ -816,19 +871,19 @@
         <h3>Audit</h3>
         <p class="m-price">$499 <span>one-time</span></p>
         <p>Baseline diagnosis: 40 patient questions, mentions, accuracy, and competitor comparison.</p>
-        <a href="#polar-audit">Continue to Checkout</a>
+        <a href="https://buy.polar.sh/polar_cl_BRNYlmbzQJQVgLfNxTt0YjzGhcHFNc9ax0kNE4a94FO">Continue to Checkout</a>
       </div>
       <div class="modal-plan featured">
         <h3>Growth</h3>
         <p class="m-price">$999 <span>/ month</span></p>
         <p>The full monthly cycle for one location: structuring, corrections, and re-measurement.</p>
-        <a href="#polar-growth">Continue to Checkout</a>
+        <a href="https://buy.polar.sh/polar_cl_CreLtBABOmT8ABwPLRaH34GugaPkPbBn9qkUe3nqoS9">Continue to Checkout</a>
       </div>
       <div class="modal-plan">
         <h3>Pro</h3>
         <p class="m-price">$1,999 <span>/ month</span></p>
         <p>For multi-location groups: expanded tracking, consistency management, quarterly reviews.</p>
-        <a href="#polar-pro">Continue to Checkout</a>
+        <a href="https://buy.polar.sh/polar_cl_V5hVanNVjbZmldJGILQ4Sew6C36pwPjoXqxdY22ttSM">Continue to Checkout</a>
       </div>
     </div>
     <p class="modal-note">
