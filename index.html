@@ -287,6 +287,8 @@
   ::selection{background:#f6cdd8;color:#6d3f52}
   @media (max-width:960px){.hero{padding:158px 0 96px}section{padding:88px 0}.audit-card{padding:36px 28px}}
   @media (max-width:480px){.logo{font-size:21px}.hero h1{font-size:42px}.audit-card,.report-sheet,.plan,.step,.guide-card,.term{border-radius:28px}}
+  .pilot-note{font-size:14.5px;color:#a95f72;background:#fdf0f3;border:1px solid #f0cfd8;border-radius:16px;padding:12px 16px;margin:14px 0 4px;line-height:1.6}
+  .pilot-cta{display:inline-block;padding:13px 26px;border-radius:999px;background:linear-gradient(120deg,#eda9bc,#d4839b);color:#fff;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
@@ -330,7 +332,7 @@
       </div>
 
       <div class="audit-card">
-        <h2>Free AI Visibility Check</h2>
+        <h2>Free Mini Diagnosis — 5 Questions</h2>
         <p>
           Tell us where to send it. We will run a first check of how AI assistants
           answer treatment questions in your city and email you a short summary.
@@ -340,7 +342,7 @@
           <input id="clinic-name" name="clinic" type="text" placeholder="e.g. Lumière Med Spa, Austin" autocomplete="organization">
           <label for="audit-email">Work email</label>
           <input id="audit-email" name="email" type="email" placeholder="you@yourclinic.com" autocomplete="email" required>
-          <button type="submit">Request My Free Check</button>
+          <button type="submit">Request My Free Mini Diagnosis</button>
         </form>
         <div class="form-success" id="form-success" role="status">
           Thank you. Your request has been noted — please watch your inbox for the
@@ -627,15 +629,38 @@
     </div>
   </section>
 
+
+  <section id="why" style="padding-bottom:24px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why Aurelia</p>
+        <h2>Not another tracking dashboard</h2>
+        <p>
+          Tracking tools tell you whether AI assistants mention your clinic.
+          General agencies sell broad marketing packages. Aurelia does the
+          work in between — for med spas only.
+        </p>
+      </div>
+      <div class="cards" style="color:inherit">
+        <div class="step"><h3>We fix the information</h3><p>Not just measurement: we structure your treatments, providers, locations, and pricing guidance, and correct inconsistent details across key sources — approved by you before anything is published.</p></div>
+        <div class="step"><h3>We execute monthly</h3><p>Answer-ready FAQ content, accuracy corrections, and competitor re-measurement every month, reported in plain language you can act on.</p></div>
+        <div class="step"><h3>Honest, founding-stage pricing</h3><p>Agency GEO programs commonly start well above our regular $999/month. Our founding pilot is $499/month for three months, no long-term contract, and we never guarantee placement.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Pricing</p>
         <h2>Clear pricing, in USD</h2>
         <p>
-          Start with a one-time audit, or move straight to a monthly program.
-          Payments are processed securely through Polar. You may cancel a
-          monthly plan at any time; work already delivered is not refundable.
+          Start free: a mini diagnosis across 5 patient questions. Founding
+          pilot places are open for the first five clinics — Founding Audit
+          $299 (regular $499, credited toward a monthly plan) and Founding
+          Growth $499/month for three months (regular $999/month). No
+          long-term contract. Regular payments are processed securely through
+          Polar; pilot places are arranged through the free diagnosis form.
         </p>
       </div>
       <div class="plans">
@@ -643,6 +668,7 @@
           <h3>Audit</h3>
           <p class="desc">A one-time diagnosis of how AI assistants present your clinic today.</p>
           <p class="price">$499 <span>one-time</span></p>
+          <p class="pilot-note"><strong>Founding pilot: $299</strong> for the first five clinics, credited in full toward a monthly plan. Apply via the free mini diagnosis.</p>
           <ul>
             <li>40 patient questions in your city</li>
             <li>Mentions and accuracy assessment</li>
@@ -657,6 +683,7 @@
           <h3>Growth</h3>
           <p class="desc">The full monthly cycle for a single-location clinic.</p>
           <p class="price">$999 <span>/ month</span></p>
+          <p class="pilot-note"><strong>Founding pilot: $499/month for 3 months</strong> for the first five clinics, then $999/month. No long-term contract — cancel anytime.</p>
           <ul>
             <li>Everything in the Audit, as your baseline</li>
             <li>Structured clinic and treatment information</li>
@@ -670,6 +697,7 @@
           <h3>Pro</h3>
           <p class="desc">For multi-location groups and competitive metropolitan markets.</p>
           <p class="price">$1,999 <span>/ month</span></p>
+          <p class="pilot-note">No long-term contract — cancel anytime.</p>
           <ul>
             <li>Everything in Growth, per location group</li>
             <li>Expanded question set across treatments</li>
@@ -686,26 +714,29 @@
             <tr><th scope="col">Compare plans</th><th scope="col">Audit</th><th scope="col">Growth</th><th scope="col">Pro</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Price (USD)</th><td>$499 one-time</td><td>$999 / month</td><td>$1,999 / month</td></tr>
+            <tr><th scope="row">Price (USD)</th><td>$499 one-time<br><strong>Founding: $299</strong></td><td>$999 / month<br><strong>Founding: $499/mo × 3</strong></td><td>$1,999 / month</td></tr>
             <tr><th scope="row">Best for</th><td>Seeing where you stand first</td><td>Single-location clinics</td><td>Multi-location groups, competitive metros</td></tr>
             <tr><th scope="row">Patient questions tracked</th><td>40, one time</td><td>40, re-measured monthly</td><td>Expanded set, re-measured monthly</td></tr>
             <tr><th scope="row">Competitor comparison</th><td>Included</td><td>Included monthly</td><td>Included monthly, per location</td></tr>
             <tr><th scope="row">Information structuring</th><td>Fix list only</td><td>Done for you, approved by you</td><td>Done for you, across locations</td></tr>
             <tr><th scope="row">Monthly report</th><td>—</td><td>Included</td><td>Included, plus quarterly review call</td></tr>
-            <tr><th scope="row">Commitment</th><td>None — one payment</td><td>Cancel anytime</td><td>Cancel anytime</td></tr>
+            <tr><th scope="row">Commitment</th><td>None — one payment; credited toward monthly plan</td><td>No long-term contract — cancel anytime</td><td>No long-term contract — cancel anytime</td></tr>
           </tbody>
         </table>
       </div>
       <div class="founding">
-        <h3>Now onboarding founding clients</h3>
+        <h3>Founding pilot — first five clinics</h3>
         <p>
-          We are opening a small number of founding-client places for med spas
-          and aesthetic clinics. Founding clients receive the same audit,
-          structuring, and monthly re-measurement described above, with direct
-          access to the person doing the work. In return, we may ask — only
-          with your written permission — to describe anonymized results once
-          real data exists. No testimonials appear on this page until then.
+          Start with the free mini diagnosis (5 patient questions, competitor
+          check, and the top information errors we find). The first five
+          clinics then receive the Founding Audit at $299 instead of $499 —
+          credited in full if you continue to a monthly plan — and Founding
+          Growth at $499/month for three months instead of $999/month, with
+          no long-term contract. In return, we may ask — only with your
+          written permission — to describe anonymized results once real data
+          exists. No testimonials appear on this page until then.
         </p>
+        <p style="margin-top:18px"><a href="#top" class="pilot-cta">Apply through the free mini diagnosis</a></p>
       </div>
     </div>
   </section>
@@ -797,6 +828,17 @@
             it stands on its own. If you already know you want the full cycle,
             Growth and Pro include the audit as your baseline, so you do not
             pay for it twice.
+          </p>
+        </details>
+        <details>
+          <summary>How does the founding pilot work?</summary>
+          <p>
+            Request the free mini diagnosis first — we check 5 patient
+            questions and show you where your clinic stands. The first five
+            clinics can then take the Founding Audit at $299 (regular $499,
+            credited toward a monthly plan) and Founding Growth at
+            $499/month for three months (regular $999/month). There is no
+            long-term contract; monthly plans can be cancelled anytime.
           </p>
         </details>
         <details>
