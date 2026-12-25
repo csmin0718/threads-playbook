@@ -193,6 +193,45 @@
   .detail-next{width:100%;padding:16px;border:none;border-radius:12px;cursor:pointer;background:var(--green);color:#fff;font-size:16px;font-weight:700;font-family:inherit}
   .detail-next:hover{background:var(--green-deep)}
   @media (max-width:480px){.detail-modal h2{font-size:25px}}
+  /* === Beauty & wellness redesign: blush, cream, lavender, rose gold === */
+  :root{--ink:#3d2c35;--ink-soft:#6b5560;--muted:#9a8490;--cream:#fdf6f2;--paper:#fffaf7;--line:#f0ddd6;--gold:#c98a7d;--gold-dark:#b06a5e;--green:#a85d68;--green-deep:#8f4a56;--radius:28px;--shadow:0 30px 70px rgba(200,130,140,.22)}
+  body{background:linear-gradient(180deg,#fdf6f2,#fbf0f3 40%,#f6f0fa);font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif}
+  header{background:rgba(255,250,247,.88);border-bottom:1px solid #f3e2dc}
+  .logo{font-family:Georgia,"Times New Roman",serif;font-size:24px;letter-spacing:.01em}
+  .pay-btn{background:linear-gradient(135deg,#e8a2b4,#c97b8a);border:none;box-shadow:0 12px 28px rgba(201,123,138,.4);padding:14px 30px}
+  .pay-btn:hover{background:linear-gradient(135deg,#df8fa5,#b96a7c)}
+  .hero{padding:190px 0 120px;background:radial-gradient(1000px 560px at 88% -10%,rgba(232,162,180,.45),transparent 60%),radial-gradient(800px 500px at -10% 25%,rgba(196,181,232,.4),transparent 60%),radial-gradient(600px 400px at 55% 110%,rgba(250,214,196,.55),transparent 60%),linear-gradient(160deg,#fdf3ef,#fbeef3 55%,#f3edfb)}
+  .hero h1{font-size:clamp(44px,6vw,76px);line-height:1.08;font-weight:400}
+  .hero h1 em{color:#c97b8a}
+  .eyebrow{color:#c97b8a}
+  .audit-card,.report-sheet,.plan,.step,.guide-card,.term,.modal{border-radius:32px;border:1px solid #f3e0d9;box-shadow:0 24px 60px rgba(200,130,140,.16)}
+  .audit-card{background:rgba(255,255,255,.85);backdrop-filter:blur(10px)}
+  .audit-card input{border-radius:16px;border-color:#efd8d2;background:#fffdfb}
+  .audit-card input:focus{outline-color:#e8a2b4}
+  .audit-card button,.plan.featured .cta,.modal-plan.featured a{background:linear-gradient(135deg,#e8a2b4,#c97b8a);border:none;border-radius:999px}
+  .audit-card button:hover,.plan .cta:hover,.modal-plan a:hover{background:linear-gradient(135deg,#df8fa5,#b96a7c);color:#fff}
+  .plan .cta,.modal-plan a{border-color:#e3b3bc;color:#b06a5e;border-radius:999px}
+  .problem{background:linear-gradient(150deg,#7c4a5a,#9a5f72 55%,#b57e8f);color:#fdf3f0}
+  .card,.quote-box{border-radius:28px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+  section{padding:120px 0}
+  h2{font-size:clamp(34px,4.4vw,52px);font-weight:400}
+  .step .num,.guide-card .num{background:linear-gradient(135deg,#fbe3e8,#f3e8fb);border:none;color:#b06a5e;width:54px;height:54px;font-size:21px}
+  .badge{border-color:#e3b3bc;color:#b06a5e;background:#fdf0f2}
+  .plan.featured{border-color:#e8a2b4;box-shadow:0 34px 80px rgba(201,123,138,.28)}
+  .plan .tag{background:linear-gradient(135deg,#e8a2b4,#c97b8a)}
+  .founding{border-color:#e8b7c2;background:linear-gradient(140deg,#fdf0f2,#f7f0fb)}
+  .guide{background:linear-gradient(180deg,#fffaf7,#fbf2f5)}
+  .guide-card{background:#fff}
+  .compare thead th{background:#fdf0f2}
+  footer{background:linear-gradient(160deg,#6e4250,#8a5568);color:#f6e3e6}
+  footer h4{color:#f2c4ce}
+  .modal-backdrop{background:rgba(90,50,65,.5)}
+  .modal{border-radius:36px}
+  .modal-plan{border-radius:26px}
+  .modal-plan.featured{border-color:#e8a2b4}
+  .clickable:hover{border-color:#e8a2b4;box-shadow:0 28px 64px rgba(201,123,138,.24)}
+  .form-success{background:#fdf0f2;border-color:#f0ccd4;color:#8f4a56}
+  @media (max-width:960px){.hero{padding:150px 0 90px}section{padding:84px 0}}
 </style>
 </head>
 <body>
